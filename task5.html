@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --yellow: #FFD700;
+            --gray: #38344C;
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0A090E;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        hr {
+            color: #15131D;
+        }
+
+        h2 {
+            color: var(--yellow);
+            margin-left: 20px;
+        }
+
+        .savat {
+            color: var(--gray);
+        }
+
+        .m_number {
+            color: black;
+            background-color: yellow;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            padding: 5px;
+            margin: 10px;
+        }
+
+        .main-contener {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            padding-right: 20px;
+            padding-top: 20px;
+            gap: 20px;
+        }
+
+        .eng_yaxshi {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .texnologiyalar {
+            color: var(--yellow);
+            margin-bottom: 30px;
+            margin-top: 0;
+        }
+
+        .praduct {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #15131D;
+            border-radius: 10px;
+            width: 100%;
+            margin: 10px 0;
+            border: 1px solid #1C1B24;
+            gap: 20px;
+        }
+
+        .img {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #181726;
+            font-size: 32px;
+            min-width: 60px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .block-element {
+            flex: 1;
+            display: block;
+        }
+
+        .white {
+            color: white;
+        }
+
+        .grey {
+            color: gray;
+        }
+
+        .yellow {
+            color: var(--yellow);
+        }
+
+        .add {
+            background-color: transparent;
+            border: 1px solid #FFD700;
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: #FFD700;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .praduct:hover {
+            border: 1px solid #FFD700;
+        }
+
+        .add:hover {
+            border: 1px solid #FFD700;
+            background-color: #FFD700;
+            color: #0A090E;
+        }
+
+        .btns {
+            display: flex;
+            margin-left: auto;
+        }
+
+        .content1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #0D0B13;
+            width: 350px;
+            min-width: 350px;
+            border-left: 1px solid #1C1B24;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .savat2 {
+            color: white;
+            margin: 10px;
+            margin-bottom: 30px;
+        }
+
+        .grey2 {
+            display: flex;
+            color: gray;
+            margin-left: 45px;
+        }
+
+        .jami {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px;
+            color: var(--gray);
+        }
+
+        .jami_narx {
+            color: white;
+        }
+
+        .buyur {
+            background-color: var(--yellow);
+            border: none;
+            width: 280px;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            margin: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .buyur:hover {
+            background-color: #FFE700;
+            transform: scale(1.05);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2836;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .cart-item-emoji {
+            font-size: 28px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .cart-item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .cart-item-name {
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .cart-item-price {
+            color: var(--yellow);
+            font-size: 13px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #15131D;
+            border-radius: 6px;
+            padding: 4px 8px;
+        }
+
+        .qty-btn {
+            background-color: transparent;
+            border: none;
+            color: var(--yellow);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 2px 6px;
+            min-width: 25px;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            color: white;
+            background-color: #FFD700;
+        }
+
+        .qty-display {
+            color: white;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--yellow);
+            color: #0A090E;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            z-index: 1000;
+            animation: slideUp 0.3s ease-out, slideDown 0.3s ease-out 2.7s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>TECHSTORE</h2>
+        <p class="savat">🛒Savat: <span class="m_number">0</span> ta mahsulot</p>
+    </header>
+    <hr>
+    <div class="main-contener">
+
+        <div class="main-content">
+
+            <h1 class="eng_yaxshi">ENG YAXSHI</h1>
+            <h1 class="texnologiyalar">TEXNOLOGIYALAR</h1>
+
+            <div class="praduct">
+
+                <div class="img">💻</div>
+                <div class="block-element">
+                    <h3 class="white">Laptop</h3>
+                    <p class="grey">Intel Core i7,16GB RAM, 512GB SSD</p>
+                    <h3 class="yellow">16 000 000 SO'M</h3>
+                </div>
+                <div class="btns">
+                    <button class="add">Savatga+</button>
+                </div>
+            </div>
+
+            <div class="praduct">
+
+                <div class="img">💾</div>
+
+                <div class="block-element">
+                    <h3 class="white">USB Card</h3>
+                    <p class="grey">512GB, USB 3.2, tez o'qish</p>
+                    <h3 class="yellow">300 000 SO'M</h3>
+                </div>
+
+                <div class="btns">
+                    <button class="add">Savatga+</button>
+                </div>
+
+            </div>
+
+            <div class="praduct">
+                <div class="img">🎧</div>
+                <div class="block-element">
+                    <h3 class="white">Headphone</h3>
+                    <p class="grey">Noise Canceling,40 soat batareya</p>
+                    <h3 class="yellow">1 200 000 SO'M</h3>
+                </div>
+                <div class="btns">
+                    <button class="add">Savatga+</button>
+                </div>
+            </div>
+
+            <div class="praduct">
+                <div class="img">⌚</div>
+                <div class="block-element">
+                    <h3 class="white">Smart Watch</h3>
+                    <p class="grey">AMOLED, GPS, Sog'liq monitoring</p>
+                    <h3 class="yellow">10 000 000 SO'M</h3>
+                </div>
+                <div class="btns">
+                    <button class="add">Savatga+</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="content1">
+            <h1 class="savat2">🛒Savat</h1>
+            <p class="grey2">Hali hech narsa qo'shilmagan</p>
+            <div class="content2">
+                <div class="resalt">
+                </div>
+                <hr>
+
+                <p class="jami">Jami Narx: <span class="jami_narx">0 SO'M</span></p>
+                <button class="buyur">BUYURTMA BERISH</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        // DOM elementlarini olish
+        const m_number = document.querySelector(".m_number");
+        const jami_narx = document.querySelector(".jami_narx");
+        const narx = document.querySelectorAll(".yellow");
+        const message = document.querySelector(".grey2");
+        const resalt = document.querySelector(".resalt");
+        const buttons = document.querySelectorAll(".add");
+        const img = document.querySelectorAll(".img");
+        const nom = document.querySelectorAll(".white");
+        const buyurBtn = document.querySelector(".buyur");
+
+        let savatchilar = [];
+
+        // Cart elementlarini qo'shish tugmalariga event listener qo'shish
+        buttons.forEach((btn, index) => {
+            btn.addEventListener("click", () => addToCart(index));
+        });
+
+        // Buyurtma berish tugmasi
+        buyurBtn.addEventListener("click", placeOrder);
+
+        /**
+         * Tugma holatini yangilash (Savatga+ yoki Qo'shildi ✓)
+         */
+        function updateButtonState(nomText, index, isAdded) {
+            const btn = buttons[index];
+            if (isAdded) {
+                btn.innerHTML = "Qo'shildi ✓";
+                btn.style.backgroundColor = "#2ecc71"; // Yashil fon
+                btn.style.color = "white";             // Oq matn
+                btn.style.borderColor = "#2ecc71";     // Yashil border
+            } else {
+                btn.innerHTML = "Savatga+";
+                btn.style.backgroundColor = "transparent";
+                btn.style.color = "#FFD700";
+                btn.style.borderColor = "#FFD700";
+            }
+        }
+
+        /**
+         * Savatchaga mahsulot qo'shish yoki miqdorini oshirish
+         */
+        function addToCart(index) {
+            const nomText = nom[index].innerHTML;
+            const imgText = img[index].innerHTML;
+            const narxText = narx[index].innerHTML;
+            const narxSon = parseInt(narxText.replace(" SO'M", "").replace(/\s/g, ""));
+
+            // Tugma dizaynini "Qo'shildi ✓" holatida qoldirish
+            updateButtonState(nomText, index, true);
+
+            // Savatchada mavjud bo'lgan mahsulotni tekshirish
+            const mavjud = savatchilar.find(item => item.nom === nomText);
+
+            if (mavjud) {
+                mavjud.miqdori++;
+                mavjud.element.querySelector(".qty-display").innerHTML = mavjud.miqdori;
+                showNotification(`${nomText} qo'shildi ✓`);
+            } else {
+                const cartItem = createCartItem(nomText, imgText, narxText);
+                resalt.prepend(cartItem.element);
+
+                savatchilar.unshift({
+                    nom: nomText,
+                    narx: narxSon,
+                    miqdori: 1,
+                    element: cartItem.element,
+                    originalIndex: index // Qaysi tugmaga tegishli ekanligini eslab qolish uchun index
+                });
+
+                showNotification(`${nomText} qo'shildi ✓`);
+            }
+
+            updatePrice();
+            attachQtyListeners();
+        }
+
+        /**
+         * Savat elementini yaratish
+         */
+        function createCartItem(nomText, imgText, narxText) {
+            const div = document.createElement("div");
+            div.className = "cart-item";
+            div.innerHTML = `
+                <div class="cart-item-info">
+                    <div class="cart-item-emoji">${imgText}</div>
+                    <div class="cart-item-text">
+                        <div class="cart-item-name">${nomText}</div>
+                        <div class="cart-item-price">${narxText}</div>
+                    </div>
+                </div>
+                <div class="cart-item-controls">
+                    <button class="qty-btn" data-name="${nomText}" data-action="minus">−</button>
+                    <span class="qty-display">1</span>
+                    <button class="qty-btn" data-name="${nomText}" data-action="plus">+</button>
+                </div>
+            `;
+
+            return { element: div };
+        }
+
+        /**
+         * Jami narxni va mahsulot sonini yangilash
+         */
+        function updatePrice() {
+            let total = 0;
+            let totalQty = 0;
+
+            savatchilar.forEach(item => {
+                total += item.narx * item.miqdori;
+                totalQty += item.miqdori;
+            });
+
+            m_number.innerHTML = totalQty;
+            jami_narx.innerHTML = total.toLocaleString('en-US') + " SO'M";
+
+            // Agar savat bo'sh bo'lsa xabar ko'rsatish
+            if (totalQty === 0) {
+                message.innerHTML = "Hali hech narsa qo'shilmagan";
+            } else {
+                message.innerHTML = "";
+            }
+        }
+
+        /**
+         * Miqdor tugmalariga event listener qo'shish
+         */
+        function attachQtyListeners() {
+            document.querySelectorAll(".qty-btn").forEach(btn => {
+                btn.removeEventListener("click", handleQuantityChange);
+                btn.addEventListener("click", handleQuantityChange);
+            });
+        }
+
+        /**
+         * Miqdor o'zgarishini boshqarish
+         */
+        function handleQuantityChange(e) {
+            const action = e.target.dataset.action;
+            const nomText = e.target.dataset.name;
+            const item = savatchilar.find(i => i.nom === nomText);
+
+            if (!item) return;
+
+            if (action === "plus") {
+                item.miqdori++;
+                showNotification(`${nomText} qo'shildi ✓`);
+            } else if (action === "minus") {
+                item.miqdori--;
+
+                if (item.miqdori <= 0) {
+                    // Mahsulot butunlay o'chsa, tugmani qayta "Savatga+" holatiga o'tkazish
+                    updateButtonState(nomText, item.originalIndex, false);
+
+                    // Mahsulotni savatchadan o'chirish
+                    savatchilar = savatchilar.filter(i => i.nom !== nomText);
+                    item.element.remove();
+                    showNotification(`${nomText} o'chirildi`);
+                } else {
+                    item.element.querySelector(".qty-display").innerHTML = item.miqdori;
+                    showNotification(`${nomText} kamaytirildi`);
+                }
+            }
+
+            updatePrice();
+        }
+
+        /**
+         * Xabar ko'rsatish
+         */
+        function showNotification(text) {
+            const oldNotification = document.querySelector(".notification");
+            if (oldNotification) {
+                oldNotification.remove();
+            }
+
+            const notification = document.createElement("div");
+            notification.className = "notification";
+            notification.innerHTML = text;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        /**
+         * Buyurtma berish
+         */
+        function placeOrder() {
+            if (savatchilar.length === 0) {
+                showNotification("Avval mahsulot qo'shing!");
+                return;
+            }
+
+            const orderDetails = savatchilar
+                .map(item => `${item.nom} x${item.miqdori}`)
+                .join(", ");
+
+            const totalPrice = jami_narx.innerHTML;
+
+            const confirmed = confirm(
+                `Buyurtmani tasdiqlaysizmi?\n\nMahsulotlar:\n${orderDetails}\n\nJami narx: ${totalPrice}`
+            );
+
+            if (confirmed) {
+                clearCart();
+                showNotification("Buyurtmangiz qabul qilindi ✓");
+            }
+        }
+
+        /**
+         * Savatni tozalash va barcha tugmalarni qaytarish
+         */
+        function clearCart() {
+            // Hamma tugmalarni "Savatga+" holatiga qaytarish
+            savatchilar.forEach(item => {
+                updateButtonState(item.nom, item.originalIndex, false);
+            });
+
+            savatchilar = [];
+            resalt.innerHTML = "";
+            m_number.innerHTML = "0";
+            jami_narx.innerHTML = "0 SO'M";
+            message.innerHTML = "Hali hech narsa qo'shilmagan";
+        }
+
+    </script>
+</body>
+
+</html>
